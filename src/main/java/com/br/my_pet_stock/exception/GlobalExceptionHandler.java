@@ -28,6 +28,22 @@ public class GlobalExceptionHandler {
         ) ;
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
     }
+
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<ApiResponse<Object>> handlerIllegalState(Exception ex, HttpServletRequest req) {
+        ApiResponse<Object> body = new ApiResponse<>(
+                null,
+                false,
+                new ApiErrorResponse(
+                        HttpStatus.BAD_REQUEST.value(),
+                        "Illegal State",
+                        ex.getMessage(),
+                        req.getRequestURI()
+                ),
+                new ArrayList<String>()
+        ) ;
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Object>> handlerGeneric(Exception ex, HttpServletRequest req) {
         ApiResponse<Object> body = new ApiResponse<>(
