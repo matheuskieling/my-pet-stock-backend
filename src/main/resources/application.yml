@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: my-pet-stock
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/my_pet_stock
+    username: admin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+
+  flyway:
+    enabled: true
+
+  logging:
+    level:
+      org.flywaydb: DEBUG
+app:
+  security:
+    jwt:
+      secret: ReplaceWithAtLeast32CharSecretKeyHere_ChangeMe
+      expiration: 3600 # 1 hour in seconds
